@@ -21,6 +21,9 @@ import { FunctionCallingModule } from './function-calling/function-calling.modul
 import { RagDbModule } from './rag-db/rag-db.module';
 import { McpClientModule } from './mcp-client/mcp-client.module';
 import { McpAgentModule } from './mcp-agent/mcp-agent.module';
+import { LgModule } from './lg/lg.module';
+import { TechResearchModule } from './lg/tech/tech-research.module';
+import { LanggraphModule } from './langgraph/langgraph.module';
 
 @Module({
   imports: [DemoModule, UserModule, OrderModule, PrismaModule, PostModule,
@@ -36,7 +39,8 @@ import { McpAgentModule } from './mcp-agent/mcp-agent.module';
     FunctionCallingModule,
     RagDbModule,
     McpClientModule,
-    McpAgentModule,],
+    McpAgentModule,
+    LgModule, TechResearchModule, LanggraphModule,],
   controllers: [AppController, TestController],
   providers: [AppService, TestService,],
 })
