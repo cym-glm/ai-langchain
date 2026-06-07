@@ -57,6 +57,7 @@ export class RagDbService {
             contentCoumnName: 'content', // 文档内容列
             metadataColumnName: 'metadata', // 元数据列，存储文档的额外信息（例如来源、文档ID等）
         },
+        // sin cos a 
         // 向量距离计算策略：pgvector 支持两种距离计算方式：欧氏距离（L2）和余弦相似度（COSINE）
         distanceStrategy: 'cosine' as DistanceStrategy // 使用余弦相似度计算向量距离
     }
@@ -133,6 +134,7 @@ export class RagDbService {
                 content: doc.pageContent,
                 source: doc.metadata.source,
                 score: parseFloat(score.toFixed(4)), // 余弦相举例
+                // sin cos 
                 similarity: (1 - parseFloat(score.toFixed(4))).toFixed(4), // 余弦相似度 = 1 - 余弦距离
                 rawDistance: parseFloat(score.toFixed(4)) // 原始距离值，越小越相关
             })),
@@ -173,7 +175,9 @@ export class RagDbService {
                 参考资料：
                 {context}
                 `],
-                ['human', '{question}']
+            ['human', '{question}'],
+            ['tool', ''],
+            ['ai', '']
         ])
 
         // setp4: 调用模型生成 回答
